@@ -1,0 +1,51 @@
+{
+  "kpis": {
+    "total_incidents": 5000,
+    "sla_compliance_pct": 85.1,
+    "mttr_minutes": 147.6,
+    "median_resolution_minutes": 108.7,
+    "p1_incidents": 324,
+    "by_category": {
+      "environmental": {
+        "incidents": 493,
+        "sla_pct": 82.2,
+        "mttr_min": 191.3
+      },
+      "fiber_cut": {
+        "incidents": 394,
+        "sla_pct": 86.8,
+        "mttr_min": 270.2
+      },
+      "hardware_fault": {
+        "incidents": 779,
+        "sla_pct": 86.0,
+        "mttr_min": 199.7
+      },
+      "power_failure": {
+        "incidents": 1541,
+        "sla_pct": 84.5,
+        "mttr_min": 143.2
+      },
+      "software_alarm": {
+        "incidents": 680,
+        "sla_pct": 85.4,
+        "mttr_min": 69.5
+      },
+      "transmission_link": {
+        "incidents": 1113,
+        "sla_pct": 85.8,
+        "mttr_min": 102.0
+      }
+    }
+  },
+  "automation": {
+    "action_counts": {
+      "standard_queue": 2414,
+      "dispatch_field_team": 1493,
+      "auto_close_rpa": 960,
+      "escalate_duty_manager": 133
+    },
+    "auto_closed_pct": 19.2,
+    "engineer_hours_saved": 288.0
+  }
+}
