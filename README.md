@@ -5,7 +5,7 @@
 [![Scale](https://img.shields.io/badge/Scale-84M_%2B_57M_subscribers_supported-0B2C4A?style=flat-square)](https://sajjad-shawon.vercel.app)
 [![Author](https://img.shields.io/badge/Author-Sajjad_Hossain_Shawon-0B2C4A?style=flat-square)](https://github.com/engineersajjadhossainbd)
 
-> ⚠️ **Repository status:** This is an industry case-study showcase. The automation work described was done inside employer operations environments (ZTE / Edotco), so proprietary code, data, and internal tooling are **not** published here. This repository documents the problems, approaches, and measured outcomes at a level appropriate for public sharing.
+> ⚠️ **Repository status:** This is an industry case-study showcase. The automation work described was done inside employer operations environments (ZTE / Edotco), so proprietary code, data, and internal tooling are **not** published here; a synthetic-data analytics/rules implementation is included below. This repository documents the problems, approaches, and measured outcomes at a level appropriate for public sharing.
 
 ## 📌 Overview
 
@@ -53,3 +53,32 @@ SCADA/HMI monitoring · alarm & event trend analysis · 24/7 SOC/TOC operations 
 ---
 
 *Operating networks at this scale taught me where faults hide — my research now builds AI to find them earlier: see [AI-Based Fault Detection for Wind-Turbine Systems](https://github.com/engineersajjadhossainbd/ai-fault-detection-wind-turbine).*
+
+---
+
+## 💻 Code in this repository
+
+Runnable incident-analytics + automation rules engine (synthetic incident log; no employer data/code):
+
+- `src/telecom_ops/incidents.py` — incident generator (6 categories, priorities, SLA targets), KPI report (SLA compliance, MTTR), rules engine (RPA auto-close, duty-manager escalation, field dispatch, standard queue), impact estimate
+- `src/telecom_ops/cli.py` — end-to-end run, metrics + charts
+
+```bash
+pip install -r requirements.txt
+python examples/run_demo.py
+python -m pytest tests/ -q
+```
+
+### Example results (5,000 simulated incidents, 30 days)
+
+![Results](results/results.png)
+
+| KPI | Value |
+|---|---|
+| SLA compliance | 85.1% |
+| MTTR | 147.6 min |
+| Auto-closed by RPA rules | 960 incidents (19.2%) |
+| Escalated to duty manager | 133 |
+| Engineer hours saved (est.) | 288 h |
+
+Full breakdown in `results/metrics.json`. MIT licensed.
